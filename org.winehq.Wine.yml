@@ -261,8 +261,8 @@ modules:
       - --without-ldb-lmdb
     sources: &samba-sources
       - type: archive
-        url: https://samba.org/samba/ftp/stable/samba-4.25.2.tar.gz
-        sha256: d9b01dace5cadbc39f103eec4def471edce9af6c84f5ade95ecf47ddf0509f26
+        url: https://samba.org/samba/ftp/stable/samba-4.25.3.tar.gz
+        sha256: c16093f019b82c36b18e261d7719e6ccb3a9cbe4c86da3c94f2474f7629f0f34
         x-checker-data:
           type: anitya
           project-id: 4758
@@ -380,6 +380,30 @@ modules:
               project-id: 245
               stable-only: true
               url-template: https://www.cabextract.org.uk/cabextract-$version.tar.gz
+
+      - name: perl
+        no-autogen: true
+        config-opts:
+          - -des
+          - -Duseshrplib
+        build-options:
+          cflags: -fPIC
+          ldflags: -fpic
+        post-install:
+          - find ${FLATPAK_DEST}/lib/perl5/ -name \*.so -exec chmod u+w {} \;
+        sources:
+          - type: archive
+            url: https://www.cpan.org/src/5.0/perl-5.44.0.tar.gz
+            sha256: 3b855066b92491cb40e86affb1ca57d1a388aa43e51b91c7806a32c2f65f96c3
+            x-checker-data:
+              type: anitya
+              project-id: 13599
+              stable-only: true
+              url-template: https://www.cpan.org/src/${major}.0/perl-$version.tar.gz
+          - type: script
+            dest-filename: configure
+            commands:
+              - exec ./configure.gnu $@
 
   # Bundled extensions
 
