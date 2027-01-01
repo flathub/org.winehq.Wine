@@ -77,13 +77,13 @@ modules:
   - name: unixodbc
     sources:
       - type: archive
-        url: https://github.com/lurcher/unixODBC/releases/download/2.3.14/unixODBC-2.3.14.tar.gz
+        url: https://github.com/lurcher/unixODBC/releases/download/v2.3.14/unixODBC-2.3.14.tar.gz
         sha256: 4e2814de3e01fc30b0b9f75e83bb5aba91ab0384ee951286504bb70205524771
         x-checker-data:
           type: anitya
           project-id: 7344
           stable-only: true
-          url-template: https://github.com/lurcher/unixODBC/releases/download/$version/unixODBC-$version.tar.gz
+          url-template: https://github.com/lurcher/unixODBC/releases/download/v$version/unixODBC-$version.tar.gz
 
   - name: opencl-headers
     buildsystem: simple
@@ -215,8 +215,8 @@ modules:
         sources:
           - type: git
             url: https://github.com/ip7z/7zip.git
-            tag: '26.06'
-            commit: d3296e39e1f1f92c7b41c0c3848e65640428d42d
+            tag: '26.07'
+            commit: c1cca6e5e2f62b5db537c5ab7c2d918e6718cc9b
             x-checker-data:
               type: git
               tag-pattern: ^([\d.]+)$
